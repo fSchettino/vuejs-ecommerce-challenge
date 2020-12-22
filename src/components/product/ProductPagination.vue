@@ -3,7 +3,7 @@
     <ul class="pagination__list">
       <li class="pagination__item">
         <a href="#" class="pagination__link">
-          <arrow-left />
+          <icon-arrow-left />
         </a>
       </li>
       <li class="pagination__item">
@@ -33,7 +33,7 @@
       </li>
       <li class="pagination__item">
         <a href="#" class="pagination__link">
-          <arrow-right />
+          <icon-arrow-right />
         </a>
       </li>
     </ul>
@@ -41,15 +41,15 @@
 </template>
 
 <script>
-import ArrowLeft from "@/components/icons/ArrowLeft.vue";
-import ArrowRight from "@/components/icons/ArrowRight.vue";
+import IconArrowLeft from "@/components/icons/IconArrowLeft.vue";
+import IconArrowRight from "@/components/icons/IconArrowRight.vue";
 
 export default {
   name: "ProductPagination",
 
   components: {
-    ArrowLeft,
-    ArrowRight
+    IconArrowLeft,
+    IconArrowRight
   }
 };
 </script>
