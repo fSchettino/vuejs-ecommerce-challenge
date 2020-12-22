@@ -7,9 +7,9 @@
 </template>
 
 <script>
-import AppHeader from "@/components/AppHeader.vue";
-import AppMain from "@/components/AppMain.vue";
-import AppFooter from "@/components/AppFooter.vue";
+import AppHeader from "@/components/pageStructure/AppHeader.vue";
+import AppMain from "@/components/pageStructure/AppMain.vue";
+import AppFooter from "@/components/pageStructure/AppFooter.vue";
 
 export default {
   name: "App",
