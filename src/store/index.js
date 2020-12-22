@@ -7,7 +7,7 @@ import VuexPersistence from "vuex-persist";
 
 // Importing store modules
 import products from "./modules/products";
-import cart from "./modules/cart";
+import bag from "./modules/bag";
 
 Vue.use(Vuex);
 
@@ -15,13 +15,13 @@ const vuexLocal = new VuexPersistence({
   key: "vue-shop-with-storage-data",
   asyncStorage: true,
   storage: localForage,
-  modules: ["cart"]
+  modules: ["bag"]
 });
 
 export default new Vuex.Store({
   modules: {
     products,
-    cart
+    bag
   },
   plugins: [vuexLocal.plugin] // Using plugin in vuex store
 });
