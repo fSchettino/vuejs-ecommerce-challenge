@@ -1,14 +1,17 @@
 <template>
   <section>
-    <header>
-      <h2>Products list</h2>
-    </header>
-    <article>Item</article>
+    <product-list />
   </section>
 </template>
 
 <script>
+import ProductList from "../components/product/ProductList.vue";
+
 export default {
-  name: "About"
+  name: "Products",
+
+  components: {
+    ProductList
+  }
 };
 </script>
