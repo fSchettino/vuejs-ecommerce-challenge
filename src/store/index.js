@@ -12,10 +12,10 @@ import bag from "./modules/bag";
 Vue.use(Vuex);
 
 const vuexLocal = new VuexPersistence({
-  key: "vue-shop-with-storage-data",
+  key: "js-challenge-storage",
   asyncStorage: true,
   storage: localForage,
-  modules: ["bag"]
+  modules: ["products", "bag"]
 });
 
 export default new Vuex.Store({
