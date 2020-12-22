@@ -23,5 +23,5 @@ export default new Vuex.Store({
     products,
     bag
   },
-  plugins: [vuexLocal.plugin] // Using plugin in vuex store
+  plugins: [vuexLocal.plugin]
 });
