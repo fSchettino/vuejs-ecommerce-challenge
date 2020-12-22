@@ -1,6 +1,6 @@
 <template>
   <a href="/" class="flex items-center">
-    <h1 class="page-title">Brand</h1>
+    <h1 class="page-title uppercase">Brand</h1>
   </a>
 </template>
 
