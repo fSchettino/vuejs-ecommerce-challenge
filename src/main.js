@@ -2,7 +2,10 @@ import Vue from "vue";
 import App from "./App.vue";
 import router from "./router";
 import store from "./store";
+
+// Importing styles and plugins
 import "@/assets/theme/index.scss";
+import "./plugins";
 
 Vue.config.productionTip = false;
 
