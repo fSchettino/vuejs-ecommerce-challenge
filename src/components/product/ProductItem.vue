@@ -5,12 +5,11 @@
         class="product__image block"
         src="../../assets/images/activity_image.jpeg"
         alt="Product"
-        itemprop="image"
       />
       <button
         class="product__wishlist-button button button--round button--wishlist"
       >
-        <wish-list :class="'text-gray-300'" class="hover:text-gray-700" />
+        <icon-wish-list :class="'text-gray-300'" class="hover:text-gray-700" />
       </button>
     </figure>
     <div class="product__details">
@@ -32,13 +31,13 @@
 </template>
 
 <script>
-import WishList from "@/components/icons/WishList.vue";
+import IconWishList from "@/components/icons/IconWishList.vue";
 
 export default {
   name: "ProductItem",
 
   components: {
-    WishList
+    IconWishList
   }
 };
 </script>
