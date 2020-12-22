@@ -10,6 +10,7 @@
 </template>
 
 <script>
+import { mapActions } from "vuex";
 import ProductItem from "@/components/product/ProductItem.vue";
 import ProductPagination from "@/components/product/ProductPagination.vue";
 
@@ -19,6 +20,14 @@ export default {
   components: {
     ProductItem,
     ProductPagination
+  },
+
+  methods: {
+    ...mapActions("products", ["fetchProducts"])
+  },
+
+  mounted() {
+    this.fetchProducts();
   }
 };
 </script>
