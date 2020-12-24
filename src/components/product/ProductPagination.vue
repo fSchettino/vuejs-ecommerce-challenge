@@ -6,29 +6,9 @@
           <icon-arrow-left />
         </a>
       </li>
-      <li class="pagination__item">
+      <li v-for="(page, index) in pages" :key="index" class="pagination__item">
         <a href="#" class="pagination__link">
-          1
-        </a>
-      </li>
-      <li class="pagination__item">
-        <a href="#" class="pagination__link">
-          2
-        </a>
-      </li>
-      <li class="pagination__item">
-        <a href="#" class="pagination__link">
-          3
-        </a>
-      </li>
-      <li class="pagination__item">
-        <a href="#" class="pagination__link">
-          ...
-        </a>
-      </li>
-      <li class="pagination__item">
-        <a href="#" class="pagination__link">
-          10
+          {{ page }}
         </a>
       </li>
       <li class="pagination__item">
@@ -41,6 +21,7 @@
 </template>
 
 <script>
+import { mapActions, mapState } from "vuex";
 import IconArrowLeft from "@/components/icons/IconArrowLeft.vue";
 import IconArrowRight from "@/components/icons/IconArrowRight.vue";
 
@@ -50,6 +31,26 @@ export default {
   components: {
     IconArrowLeft,
     IconArrowRight
+  },
+
+  data() {
+    return {
+      productsPerPage: 6,
+      pages: 0
+    };
+  },
+
+  computed: {
+    ...mapState("venue", ["venueEventsCount"])
+  },
+
+  methods: {
+    ...mapActions("venue", ["getVenueInformation"])
+  },
+
+  async mounted() {
+    await this.getVenueInformation();
+    this.pages = Math.ceil(this.venueEventsCount / this.productsPerPage);
   }
 };
 </script>
