@@ -1,29 +1,38 @@
 <template>
-  <article class="product">
+  <article class="product" ref="productItem">
     <figure class="product__image-wrapper">
       <img
-        class="product__image block"
-        src="../../assets/images/activity_image.jpeg"
-        alt="Product"
+        class="product__image"
+        :src="
+          productDetail.cover_image_url +
+            `?q=60&fit=crop&w=${productImageWidth}&h=${productImageHeight}`
+        "
+        :alt="productDetail.title"
       />
       <button
         class="product__wishlist-button button button--round button--wishlist"
+        @click="$emit('add-to-wishList', productDetail)"
       >
         <icon-wish-list :class="'text-gray-300'" class="hover:text-gray-700" />
       </button>
     </figure>
     <div class="product__details">
-      <h1 class="product__title">Product Title</h1>
+      <h1 class="product__title">{{ productDetail.title }}</h1>
       <p class="product__subtitle">
-        Product Description
+        {{ productDetail.description }}
       </p>
       <div class="product__price">
-        <span class="product__price--strike">
-          £210
+        <span v-if="productDetail.discount > 0" class="product__price--strike">
+          {{ productDetail.retail_price.formatted_value }}
         </span>
-        <span class="product__price--discounted">£210</span>
+        <span class="product__price--discounted">{{
+          productDetail.retail_price.formatted_value
+        }}</span>
       </div>
-      <button class="product__add-to-cart button button--primary">
+      <button
+        class="product__add-to-cart button button--primary"
+        @click="$emit('add-to-bag', productDetail)"
+      >
         Add to Cart
       </button>
     </div>
@@ -38,6 +47,26 @@ export default {
 
   components: {
     IconWishList
+  },
+
+  data() {
+    return {
+      productImageWidth: 300,
+      productImageHeight: 300
+    };
+  },
+
+  props: {
+    productDetail: {
+      type: Object,
+      required: true
+    }
+  },
+
+  mounted() {
+    const imageSideSize = this.$refs.productItem.clientWidth;
+    this.productImageWidth = imageSideSize;
+    this.productImageHeight = imageSideSize;
   }
 };
 </script>
