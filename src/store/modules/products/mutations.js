@@ -2,8 +2,8 @@ export function setProducts(state, products) {
   state.products = products;
 }
 
-export function productsError(state, payload) {
+export function productsError(state, errorMessage) {
   state.error = true;
-  state.errorMessage = payload;
+  state.errorMessage = errorMessage;
   state.products = [];
 }
