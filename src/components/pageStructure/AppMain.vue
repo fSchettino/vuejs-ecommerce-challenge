@@ -1,5 +1,5 @@
 <template>
-  <main class="container mt-5 mx-auto mb-auto px-4">
+  <main class="container mx-auto mt-5  mb-auto px-4">
     <router-view />
   </main>
 </template>
