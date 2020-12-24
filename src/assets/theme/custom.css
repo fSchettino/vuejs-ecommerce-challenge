@@ -226,21 +226,24 @@ Bag
     background-color: #358ED7;
 }
 
+.bag-subtotal {
+    color: #F54B5E;
+}
+
+.bag-badge-count {
+    font-size: 10px;
+}
+
 /* ==========================================================================
 Product List
 ========================================================================== */
 
 .product-list {
-    display: flex;
-    flex: 0 1 auto;
-    flex-flow: row wrap;
     margin: 0 -10px;
 }
 
 .product-list__item {
     padding: 10px;
-    flex: 1 0 33.3333%;
-    max-width: 33.3333%;
 }
 
 /* ==========================================================================
