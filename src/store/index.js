@@ -6,6 +6,7 @@ import localForage from "localforage";
 import VuexPersistence from "vuex-persist";
 
 // Importing store modules
+import venue from "./modules/venue";
 import products from "./modules/products";
 import wishList from "./modules/wishList";
 import bag from "./modules/bag";
@@ -16,7 +17,7 @@ const vuexLocal = new VuexPersistence({
   key: "js-challenge-storage",
   asyncStorage: true,
   storage: localForage,
-  modules: ["products", "wishList", "bag"]
+  modules: ["venue", "products", "wishList", "bag"]
 });
 
 export default new Vuex.Store({
@@ -31,6 +32,7 @@ export default new Vuex.Store({
   },
 
   modules: {
+    venue,
     products,
     wishList,
     bag
