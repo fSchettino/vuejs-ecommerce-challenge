@@ -1,23 +1,23 @@
 <template>
-  <div class="flex flex-row">
+  <div class="flex flex-row items-center">
+    <span v-if="totalPrice > 0" class="mr-3">{{ formattedTotalPrice }}</span>
     <bag-dropdown
+      v-if="totalPrice > 0"
       :openDropdown="bagListDropdownIsOpen"
       @toggle-dropdown="controlDropdownMenus($event)"
+      class="relative z-10"
     />
     <wish-list-dropdown
+      v-if="wishList.length > 0"
       :openDropdown="wishListDropdownIsOpen"
       @toggle-dropdown="controlDropdownMenus($event)"
-      class="ml-3"
-    />
-    <button
-      v-if="bagListDropdownIsOpen || wishListDropdownIsOpen"
-      @click="closeDropdowns"
-      class="fixed top-14 right-0 bottom-0 left-0 h-full w-full"
+      class="ml-3 relative z-10"
     />
   </div>
 </template>
 
 <script>
+import { mapState, mapGetters } from "vuex";
 import BagDropdown from "@/components/bag/BagDropdown.vue";
 import WishListDropdown from "@/components/wishList/WishListDropdown.vue";
 
@@ -36,6 +36,11 @@ export default {
     };
   },
 
+  computed: {
+    ...mapState("wishList", ["wishList"]),
+    ...mapGetters("bag", ["totalPrice", "formattedTotalPrice"])
+  },
+
   methods: {
     controlDropdownMenus(eventPayload) {
       if (eventPayload.dropdown === "bagList") {
@@ -51,11 +56,6 @@ export default {
           this.bagListDropdownIsOpen = false;
         }
       }
-    },
-
-    closeDropdowns() {
-      this.bagListDropdownIsOpen = false;
-      this.wishListDropdownIsOpen = false;
     }
   }
 };
