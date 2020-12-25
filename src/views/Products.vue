@@ -5,10 +5,10 @@
         Events in {{ venueName }} ({{ eventsCount }})
       </p>
       <p class="w-full sm:w-auto text-xs text-center sm:text-left mb-4 sm:ml-3">
-        Showing items form START to END)
+        Showing items form {{ productRangeStart }} to {{ productRangeEnd }}
       </p>
     </div>
-    <product-list />
+    <product-list @product-list-loaded="updateProductRangeValues" />
   </section>
 </template>
 
@@ -26,22 +26,33 @@ export default {
   data() {
     return {
       venueName: "",
-      eventsCount: null
+      eventsCount: null,
+      productRangeStart: null,
+      productRangeEnd: null
     };
   },
 
   computed: {
-    ...mapState("venue", ["venueInformation"])
-  },
-
-  methods: {
-    ...mapActions("venue", ["getVenueInformation"])
+    ...mapState("venue", ["venueInformation"]),
+    ...mapState("products", ["offset"])
   },
 
   async mounted() {
     await this.getVenueInformation();
     this.venueName = this.venueInformation.city.name;
     this.eventsCount = this.venueInformation.events_count;
+
+    this.$store.commit("products/updateOffset", 0);
+    this.updateProductRangeValues();
+  },
+
+  methods: {
+    ...mapActions("venue", ["getVenueInformation"]),
+
+    updateProductRangeValues() {
+      this.productRangeStart = this.offset + 1;
+      this.productRangeEnd = this.offset + 6;
+    }
   }
 };
 </script>
