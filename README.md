@@ -1,6 +1,58 @@
-# js_challenge_fabio-schettino
+# js_challenge_fabio-schettino documentation
 
-## Project setup
+E-commerce application developed using Vue JS framework.
+<br><br>
+_**Notice:** The API "**activities**" endpoint provided has been used as data source to retrieve products, further more, as solution to browse the catalog, show more activities and implement the products pagination system the API "**venue**" endpoint available in the API documentation has been used.
+<br>
+Information retrieved through such endpont has also been used to improve UX porviding user with more details while navigatiing catalog._
+<br><br>
+Developer: Fabio Schettino - fabio.schettino.01@gmail.com
+
+---
+<br>
+
+## Development stacK
+* Vue JS - Framework
+* Vue-CLI 4 - System for rapid Vue.js development
+* Webpack - Module bundler
+* Jest - Unit testing
+* Cypress - e2e testing
+* Babel - Compiler
+* ESlint - Linter
+* NPM - Package manager
+* Tailwind CSS, Sass & Postcss - Utility-first CSS framework
+## Implemented features
+* Add/Remove products to/from Bag
+* Add/Remove products to/from Wishlist
+* Mini-bag dropdown with product quantity and total price _(Shown when a product is added to Bag)_
+* Mini-wishlist dropdown with product quantity _(Shown when a product is added to Wishlist)_
+* Responsive products pagination system _(6 products per page)_
+* Products page information _(venue, total products, shown products range)_
+* Responsive layout
+
+## Development key points
+* Build system 
+* Modular development & semantic JS code
+* IndexedDB persistence system storage (Bag & Wishlist)
+* Provided assets optimization (svg)
+* Performance optimization (Webpack config & lazy loading)
+* Unit testing
+* e2e testing
+
+<br>
+
+---
+<br>
+
+## Commands
+<br>
+
+### Vue CLI global installation _(if needed)_
+```
+npm run vue-cli:install
+```
+
+### Dependencies installation
 ```
 npm install
 ```
@@ -10,25 +62,27 @@ npm install
 npm run serve
 ```
 
+### Run unit tests
+```
+npm run test:unit
+```
+
+### Run e2e tests
+```
+npm run test:e2e
+```
+
+### Lint check and fix
+```
+npm run lint
+```
+
 ### Compiles and minifies for production
 ```
 npm run build
 ```
 
-### Run your unit tests
+### Compiles and minifies for production & launch build locally
 ```
-npm run test:unit
+npm run launch:build
 ```
-
-### Run your end-to-end tests
-```
-npm run test:e2e
-```
-
-### Lints and fixes files
-```
-npm run lint
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
