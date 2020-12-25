@@ -5,7 +5,7 @@ export async function getVenueInformation({ commit }) {
     commit("setLoading", true, { root: true });
 
     const { data } = await Vue.axios({
-      url: ""
+      url: "/venues/164"
     });
 
     commit("setVenueInformation", data);

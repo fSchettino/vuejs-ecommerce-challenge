@@ -5,7 +5,7 @@ export async function fetchProducts({ commit }, { limit, offset }) {
     commit("setLoading", true, { root: true });
 
     const { data } = await Vue.axios({
-      url: `/activities?limit=${limit}&offset=${offset}`
+      url: `/venues/164/activities?limit=${limit}&offset=${offset}`
     });
 
     commit("setProducts", data);
