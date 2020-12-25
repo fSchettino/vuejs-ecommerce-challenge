@@ -4,7 +4,7 @@ E-commerce application developed using Vue JS framework.
 <br><br>
 _**Notice:** The API "**activities**" endpoint provided has been used as data source to retrieve products, further more, as solution to browse the catalog, show more activities and implement the products pagination system the API "**venue**" endpoint available in the API documentation has been used.
 <br>
-Information retrieved through such endpont has also been used to improve UX porviding user with more details while navigatiing catalog._
+Information retrieved through such endpont has also been used to improve UX providing user with more details while navigatiing catalog._
 <br><br>
 Developer: Fabio Schettino - fabio.schettino.01@gmail.com
 
