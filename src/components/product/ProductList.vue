@@ -2,8 +2,8 @@
   <div>
     <ul class="flex md:flex-row flex-wrap product-list">
       <li
-        v-for="(product, index) in productList"
-        :key="index"
+        v-for="product in productList"
+        :key="product.uuid"
         class="product-list__item xs:w-1/2 md:w-1/2 lg:w-1/3"
       >
         <product-item
@@ -14,7 +14,7 @@
         />
       </li>
     </ul>
-    <product-pagination />
+    <product-pagination @offset-updated="loadProductList" />
   </div>
 </template>
 
@@ -38,7 +38,11 @@ export default {
   },
 
   computed: {
-    ...mapState("products", ["products"])
+    ...mapState("products", ["products", "limit", "offset"])
+  },
+
+  async mounted() {
+    this.loadProductList();
   },
 
   methods: {
@@ -52,12 +56,18 @@ export default {
 
     addWishListProduct(product) {
       this.addProductToWishList(product);
-    }
-  },
+    },
 
-  async mounted() {
-    await this.fetchProducts();
-    this.productList = this.products;
+    async loadProductList() {
+      const queryParams = {
+        limit: this.limit,
+        offset: this.offset
+      };
+
+      await this.fetchProducts(queryParams);
+      this.productList = this.products;
+      this.$emit("product-list-loaded");
+    }
   }
 };
 </script>
