@@ -1,9 +1,9 @@
 <template>
   <section class="w-full ">
     <div class="flex flex-col sm:flex-row items-baseline">
-      <p class="w-full sm:w-auto text-xl text-center sm:text-left mb-4">
+      <h2 class="w-full sm:w-auto text-xl text-center sm:text-left mb-4">
         Events in {{ venueName }} ({{ eventsCount }})
-      </p>
+      </h2>
       <p class="w-full sm:w-auto text-xs text-center sm:text-left mb-4 sm:ml-3">
         Showing items form {{ productRangeStart }} to {{ productRangeEnd }}
       </p>
