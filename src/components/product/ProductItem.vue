@@ -24,6 +24,10 @@
       </p>
       <div class="product__price">
         <span v-if="productDetail.discount > 0" class="product__price--strike">
+          <!--
+            Warning: "net_price" property referenced in challenge README.md file
+            is not available on objects retrieved from API.
+          -->
           {{ productDetail.retail_price.formatted_value }}
         </span>
         <span class="product__price--discounted">{{
