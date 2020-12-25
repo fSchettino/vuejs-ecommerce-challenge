@@ -10,6 +10,7 @@
         :alt="productDetail.title"
       />
       <button
+        data-cy="addToWishListButton"
         class="product__wishlist-button button button--round button--wishlist"
         @click="$emit('add-to-wishList', productDetail)"
       >
@@ -30,6 +31,7 @@
         }}</span>
       </div>
       <button
+        data-cy="addToBagButton"
         class="product__add-to-cart button button--primary"
         @click="$emit('add-to-bag', productDetail)"
       >

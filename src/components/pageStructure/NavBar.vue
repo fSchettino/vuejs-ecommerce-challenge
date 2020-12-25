@@ -2,12 +2,14 @@
   <div class="flex flex-row items-center">
     <span v-if="totalPrice > 0" class="mr-3">{{ formattedTotalPrice }}</span>
     <bag-dropdown
+      data-cy="bagDropdown"
       v-if="totalPrice > 0"
       :openDropdown="bagListDropdownIsOpen"
       @toggle-dropdown="controlDropdownMenus($event)"
-      class="relative z-10"
+      class="relative z-11"
     />
     <wish-list-dropdown
+      data-cy="wishListDropdown"
       v-if="wishList.length > 0"
       :openDropdown="wishListDropdownIsOpen"
       @toggle-dropdown="controlDropdownMenus($event)"

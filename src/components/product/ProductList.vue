@@ -1,6 +1,6 @@
 <template>
   <div>
-    <ul class="flex md:flex-row flex-wrap product-list">
+    <ul data-cy="productList" class="flex md:flex-row flex-wrap product-list">
       <li
         v-for="product in productList"
         :key="product.uuid"

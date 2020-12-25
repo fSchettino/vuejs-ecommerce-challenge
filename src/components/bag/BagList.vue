@@ -1,6 +1,6 @@
 <template>
   <div class="mt-2 w-64 shadow-lg bg-white">
-    <ul>
+    <ul data-cy="bagProductList">
       <li v-for="(product, index) in bag" :key="index">
         <bag-list-item :productDetail="product" />
       </li>

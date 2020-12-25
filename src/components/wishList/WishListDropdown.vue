@@ -3,7 +3,10 @@
     <div class="absolute z-10 -mt-2 ml-2">
       <div class="relative">
         <div class=" w-4 h-4 bg-red-500 rounded-lg">
-          <span class="w-4 h-4 text-white text-center absolute bag-badge-count">
+          <span
+            data-cy="wishListProductsCount"
+            class="w-4 h-4 text-white text-center absolute bag-badge-count"
+          >
             {{ wishList.length }}
           </span>
         </div>
