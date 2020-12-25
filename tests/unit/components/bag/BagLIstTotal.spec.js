@@ -21,18 +21,33 @@ describe("BagListTotal component test suite", () => {
     });
   };
 
-  const mountComponent = () => {
-    const store = setStore("€ 100");
-    return shallowMount(BagListTotal, { localVue, store });
+  const mountComponent = async () => {
+    try {
+      const store = await setStore("€ 100");
+
+      return await shallowMount(BagListTotal, { localVue, store });
+    } catch (error) {
+      return error;
+    }
   };
 
-  test("Should mount the component which render a 'Cart subtotal:' text", () => {
-    const BagListTotal = mountComponent();
-    expect(BagListTotal.text()).toContain("Cart subtotal:");
+  test("Should mount the component which render a 'Cart subtotal:' text", async () => {
+    try {
+      const BagListTotal = await mountComponent();
+
+      await expect(BagListTotal.text()).toContain("Cart subtotal:");
+    } catch (error) {
+      return error;
+    }
   });
 
-  test("Should mount the component which render a '€ 100' total price", () => {
-    const BagListTotal = mountComponent();
-    expect(BagListTotal.text()).toContain("€ 100");
+  test("Should mount the component which render a '€ 100' total price", async () => {
+    try {
+      const BagListTotal = await mountComponent();
+
+      await expect(BagListTotal.text()).toContain("€ 100");
+    } catch (error) {
+      return error;
+    }
   });
 });

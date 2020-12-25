@@ -19,29 +19,42 @@ describe("BagList component test suite", () => {
     });
   };
 
-  const mountComponent = () => {
-    const store = setStore([
-      { title: "Product 01 title" },
-      { title: "Product 02 title" }
-    ]);
-    return shallowMount(BagList, { localVue, store });
+  const mountComponent = async () => {
+    try {
+      const store = await setStore([
+        { title: "Product 01 title" },
+        { title: "Product 02 title" }
+      ]);
+
+      return await shallowMount(BagList, { localVue, store });
+    } catch (error) {
+      return error;
+    }
   };
 
-  test("Should mount the component which render a list with two BagListItem components", () => {
-    const BagList = mountComponent();
-    const liTags = BagList.findAll("li");
-    const BagListItems = BagList.findAllComponents({ name: "BagListItem" });
+  test("Should mount the component which render a list with two BagListItem components", async () => {
+    try {
+      const BagList = await mountComponent();
+      const liTags = BagList.findAll("li");
+      const BagListItems = BagList.findAllComponents({ name: "BagListItem" });
 
-    expect(liTags.length).toBe(2);
-    expect(BagListItems.length).toBe(2);
+      await expect(liTags.length).toBe(2);
+      await expect(BagListItems.length).toBe(2);
+    } catch (error) {
+      return error;
+    }
   });
 
-  test("Should mount the component which contains the BagListTotal and BtnClose components", () => {
-    const BagList = mountComponent();
-    const BagListTotal = BagList.findComponent({ name: "BagListTotal" });
-    const BtnClose = BagList.findComponent({ name: "BtnClose" });
+  test("Should mount the component which contains the BagListTotal and BtnClose components", async () => {
+    try {
+      const BagList = await mountComponent();
+      const BagListTotal = BagList.findComponent({ name: "BagListTotal" });
+      const BtnClose = BagList.findComponent({ name: "BtnClose" });
 
-    expect(BagListTotal.exists()).toBe(true);
-    expect(BtnClose.exists()).toBe(true);
+      await expect(BagListTotal.exists()).toBe(true);
+      await expect(BtnClose.exists()).toBe(true);
+    } catch (error) {
+      return error;
+    }
   });
 });
