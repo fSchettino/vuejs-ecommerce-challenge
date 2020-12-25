@@ -2,7 +2,7 @@ import Vue from "vue";
 import axios from "axios";
 import VueAxios from "vue-axios";
 
-const baseURL = "https://api.musement.com/api/v3/venues/164";
+const baseURL = process.env.VUE_APP_API_DOMAIN;
 
 axios.defaults.baseURL = baseURL;
 axios.defaults.headers.common["Accept-Language"] = "it";
