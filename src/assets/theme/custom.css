@@ -396,6 +396,26 @@ Pagination
     fill: #444A59;
 }
 
+.arrow-left {
+    display: block;
+    text-indent: -9999px;
+    width: 10px;
+    height: 10px;
+    background: url("../svg/arrow-left.svg");
+    background-size: 10px 10px;
+    margin: 0 16px 26px 0;
+}
+
+.arrow-right {
+    display: block;
+    text-indent: -9999px;
+    width: 10px;
+    height: 10px;
+    background: url("../svg/arrow-right.svg");
+    background-size: 10px 10px;
+    margin: 0 0 26px 16px;
+}
+
 /* ==========================================================================
 Footer
 ========================================================================== */
