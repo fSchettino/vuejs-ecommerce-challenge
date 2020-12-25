@@ -1,11 +1,11 @@
 import Vue from "vue";
 
-export async function fetchProducts({ commit }) {
+export async function fetchProducts({ commit }, { limit, offset }) {
   try {
     commit("setLoading", true, { root: true });
 
     const { data } = await Vue.axios({
-      url: "/activities?limit=6&offset=0"
+      url: `/activities?limit=${limit}&offset=${offset}`
     });
 
     commit("setProducts", data);
