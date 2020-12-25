@@ -12,7 +12,7 @@
 <script>
 import { mapState } from "vuex";
 import WishListItem from "@/components/wishList/WishListItem.vue";
-import BtnClose from "@/components/commons/btnClose.vue";
+import BtnClose from "@/components/commons/BtnClose.vue";
 
 export default {
   name: "WishList",

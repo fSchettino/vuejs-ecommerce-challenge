@@ -14,7 +14,7 @@
 import { mapGetters, mapState } from "vuex";
 import BagListItem from "@/components/bag/BagListItem.vue";
 import BagListTotal from "@/components/bag/BagListTotal.vue";
-import BtnClose from "@/components/commons/btnClose.vue";
+import BtnClose from "@/components/commons/BtnClose.vue";
 
 export default {
   name: "BagList",
