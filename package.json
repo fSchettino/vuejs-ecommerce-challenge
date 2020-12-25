@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "vue-cli:install": "sudo npm install -g @vue/cli",
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
     "test:unit": "vue-cli-service test:unit",
     "test:e2e": "vue-cli-service test:e2e",
     "lint": "vue-cli-service lint",
-    "launch:build": "npx serve dist"
+    "launch:build": "vue-cli-service build && npx serve dist"
   },
   "dependencies": {
     "@tailwindcss/postcss7-compat": "^2.0.2",
