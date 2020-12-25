@@ -26,9 +26,10 @@ Developer: Fabio Schettino - fabio.schettino.01@gmail.com
 * Add/Remove products to/from Wishlist
 * Mini-bag dropdown with product quantity and total price _(Shown when a product is added to Bag)_
 * Mini-wishlist dropdown with product quantity _(Shown when a product is added to Wishlist)_
-* Responsive products pagination system _(6 products per page)_
 * Products page information _(venue, total products, shown products range)_
+* Responsive products pagination system _(6 products per page)_
 * Responsive layout
+* Responsive image dynamic load
 
 ## Development key points
 * Build system 
@@ -44,18 +45,28 @@ Developer: Fabio Schettino - fabio.schettino.01@gmail.com
 ---
 <br>
 
-## Commands
+## Installation
 <br>
+
+* Rename **.env.example** file to **.env**
+<br>
+<br>
+### Dependencies installation
+```
+npm install
+```
 
 ### Vue CLI global installation _(if needed)_
 ```
 npm run vue-cli:install
 ```
+<br>
 
-### Dependencies installation
-```
-npm install
-```
+---
+<br>
+
+## Commands
+<br>
 
 ### Compiles and hot-reloads for development
 ```
