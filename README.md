@@ -51,6 +51,7 @@ Developer: Fabio Schettino - fabio.schettino.01@gmail.com
 * Rename **.env.example** file to **.env**
 <br>
 <br>
+
 ### Dependencies installation
 ```
 npm install
