@@ -8,6 +8,8 @@ Information retrieved through such endpont has also been used to improve UX porv
 <br><br>
 Developer: Fabio Schettino - fabio.schettino.01@gmail.com
 
+Challenge development: _started 21-12-2020 - delivered 25-12-2020_
+
 ---
 <br>
 
@@ -50,7 +52,7 @@ Developer: Fabio Schettino - fabio.schettino.01@gmail.com
 
 * Rename **.env.example** file to **.env**
 <br>
-<br>
+
 
 ### Dependencies installation
 ```
