@@ -5,7 +5,7 @@ import Paginate from "vuejs-paginate";
 
 describe("ProductPagination component test suite", () => {
   const venueActions = {
-    getVenueInformation: jest.fn()
+    getVenueInformation: () => {}
   };
 
   const localVue = createLocalVue();
@@ -45,50 +45,38 @@ describe("ProductPagination component test suite", () => {
     };
   };
 
-  const mountComponent = async () => {
-    try {
-      const store = await setStore();
-      const data = await setData(6, 2);
-      const stubs = await setStubs();
+  const mountComponent = () => {
+    const store = setStore();
+    const data = setData(6, 2);
+    const stubs = setStubs();
 
-      return await shallowMount(ProductPagination, {
-        localVue,
-        store,
-        data,
-        stubs
-      });
-    } catch (error) {
-      return error;
-    }
+    return shallowMount(ProductPagination, {
+      localVue,
+      store,
+      data,
+      stubs
+    });
   };
 
-  test("Should mount the component which render a list with four items (Prev and Next buttons, and two pages)", async () => {
-    try {
-      const ProductPagination = await mountComponent();
-      const liTags = ProductPagination.findAll("li");
+  test("Should mount the component which render a list with four items (Prev and Next buttons, and two pages)", () => {
+    const ProductPagination = mountComponent();
+    const liTags = ProductPagination.findAll("li");
 
-      await expect(liTags.length).toBe(4);
-      await expect(ProductPagination.text()).toContain("Prev");
-      await expect(ProductPagination.text()).toContain("Nex");
-      await expect(ProductPagination.text()).toContain("1");
-      await expect(ProductPagination.text()).toContain("2");
-    } catch (error) {
-      return error;
-    }
+    expect(liTags.length).toBe(4);
+    expect(ProductPagination.text()).toContain("Prev");
+    expect(ProductPagination.text()).toContain("Nex");
+    expect(ProductPagination.text()).toContain("1");
+    expect(ProductPagination.text()).toContain("2");
   });
 
-  test("Mounted ProductPagination component should have svg icons classes applied to Prev and Next anchor tags list items", async () => {
-    try {
-      const ProductPagination = await mountComponent();
-      const prevButton = ProductPagination.find(".arrow-left");
-      const nextButton = ProductPagination.find(".arrow-right");
+  test("Mounted ProductPagination component should have svg icons classes applied to Prev and Next anchor tags list items", () => {
+    const ProductPagination = mountComponent();
+    const prevButton = ProductPagination.find(".arrow-left");
+    const nextButton = ProductPagination.find(".arrow-right");
 
-      await expect(prevButton.exists()).toBe(true);
-      await expect(prevButton.text()).toContain("Prev");
-      await expect(nextButton.exists()).toBe(true);
-      await expect(nextButton.text()).toContain("Nex");
-    } catch (error) {
-      return error;
-    }
+    expect(prevButton.exists()).toBe(true);
+    expect(prevButton.text()).toContain("Prev");
+    expect(nextButton.exists()).toBe(true);
+    expect(nextButton.text()).toContain("Nex");
   });
 });

@@ -19,42 +19,30 @@ describe("WishList component test suite", () => {
     });
   };
 
-  const mountComponent = async () => {
-    try {
-      const store = await setStore([
-        { title: "Product 01 title" },
-        { title: "Product 02 title" }
-      ]);
+  const mountComponent = () => {
+    const store = setStore([
+      { title: "Product 01 title" },
+      { title: "Product 02 title" }
+    ]);
 
-      return await shallowMount(WishList, { localVue, store });
-    } catch (error) {
-      return error;
-    }
+    return shallowMount(WishList, { localVue, store });
   };
 
-  test("Should mount the component which render a list with two WishListItem components", async () => {
-    try {
-      const WishList = await mountComponent();
-      const liTags = WishList.findAll("li");
-      const WishListItems = WishList.findAllComponents({
-        name: "WishListItem"
-      });
+  test("Should mount the component which render a list with two WishListItem components", () => {
+    const WishList = mountComponent();
+    const liTags = WishList.findAll("li");
+    const WishListItems = WishList.findAllComponents({
+      name: "WishListItem"
+    });
 
-      await expect(liTags.length).toBe(2);
-      await expect(WishListItems.length).toBe(2);
-    } catch (error) {
-      return error;
-    }
+    expect(liTags.length).toBe(2);
+    expect(WishListItems.length).toBe(2);
   });
 
-  test("Should mount the component which contains the BtnClose component", async () => {
-    try {
-      const WishList = await mountComponent();
-      const BtnClose = WishList.findComponent({ name: "BtnClose" });
+  test("Should mount the component which contains the BtnClose component", () => {
+    const WishList = mountComponent();
+    const BtnClose = WishList.findComponent({ name: "BtnClose" });
 
-      await expect(BtnClose.exists()).toBe(true);
-    } catch (error) {
-      return error;
-    }
+    expect(BtnClose.exists()).toBe(true);
   });
 });

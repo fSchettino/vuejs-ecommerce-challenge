@@ -25,49 +25,33 @@ describe("BagDropdown component test suite", () => {
     };
   };
 
-  const mountComponent = async () => {
-    try {
-      const store = await setStore(["product_01"]);
-      const propsData = await setProps(false);
+  const mountComponent = () => {
+    const store = setStore(["product_01"]);
+    const propsData = setProps(false);
 
-      return await shallowMount(BagDropdown, { localVue, store, propsData });
-    } catch (error) {
-      return error;
-    }
+    return shallowMount(BagDropdown, { localVue, store, propsData });
   };
 
-  test("Should mount the component which has dropdown closed", async () => {
-    try {
-      const BagDropdown = await mountComponent();
+  test("Should mount the component which has dropdown closed", () => {
+    const BagDropdown = mountComponent();
 
-      await expect(BagDropdown.props().openDropdown).toBe(false);
-    } catch (error) {
-      return error;
-    }
+    expect(BagDropdown.props().openDropdown).toBe(false);
   });
 
-  test("Should mount the component showing products quantity badge value to 1", async () => {
-    try {
-      const BagDropdown = await mountComponent();
-      const badgeDiv = BagDropdown.find(".bag-badge-count");
+  test("Should mount the component showing products quantity badge value to 1", () => {
+    const BagDropdown = mountComponent();
+    const badgeDiv = BagDropdown.find(".bag-badge-count");
 
-      await expect(badgeDiv.exists()).toBe(true);
-      await expect(badgeDiv.text()).toContain("1");
-    } catch (error) {
-      return error;
-    }
+    expect(badgeDiv.exists()).toBe(true);
+    expect(badgeDiv.text()).toContain("1");
   });
 
-  test("Should mount the component which contains BagList and IconBagList child components", async () => {
-    try {
-      const BagDropdown = await mountComponent();
-      const BagList = BagDropdown.findComponent({ name: "BagList" });
-      const IconBagList = BagDropdown.findComponent({ name: "IconBag" });
+  test("Should mount the component which contains BagList and IconBagList child components", () => {
+    const BagDropdown = mountComponent();
+    const BagList = BagDropdown.findComponent({ name: "BagList" });
+    const IconBagList = BagDropdown.findComponent({ name: "IconBag" });
 
-      await expect(BagList.exists()).toBe(true);
-      await expect(IconBagList.exists()).toBe(true);
-    } catch (error) {
-      return error;
-    }
+    expect(BagList.exists()).toBe(true);
+    expect(IconBagList.exists()).toBe(true);
   });
 });

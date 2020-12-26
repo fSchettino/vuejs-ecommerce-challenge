@@ -8,91 +8,63 @@ describe("ProductItem component test suite", () => {
     };
   };
 
-  const mountComponent = async () => {
-    try {
-      const propsData = await setProps({
-        title: "Product 01 title",
-        description: "Product 01 description",
-        cover_image_url: "cover_image_url",
-        retail_price: {
-          formatted_value: "€ 10"
-        },
-        quantity: 1,
-        discount: 1
-      });
+  const mountComponent = () => {
+    const propsData = setProps({
+      title: "Product 01 title",
+      description: "Product 01 description",
+      cover_image_url: "cover_image_url",
+      retail_price: {
+        formatted_value: "€ 10"
+      },
+      quantity: 1,
+      discount: 1
+    });
 
-      return await shallowMount(ProductItem, { propsData });
-    } catch (error) {
-      return error;
-    }
+    return shallowMount(ProductItem, { propsData });
   };
 
-  test("Should mount the component which render a 'Product 01 title' product title", async () => {
-    try {
-      const ProductItem = await mountComponent();
+  test("Should mount the component which render a 'Product 01 title' product title", () => {
+    const ProductItem = mountComponent();
 
-      await expect(ProductItem.text()).toContain("Product 01 title");
-    } catch (error) {
-      return error;
-    }
+    expect(ProductItem.text()).toContain("Product 01 title");
   });
 
-  test("Should mount the component which render a 'Product 01 description' product description", async () => {
-    try {
-      const ProductItem = await mountComponent();
+  test("Should mount the component which render a 'Product 01 description' product description", () => {
+    const ProductItem = mountComponent();
 
-      await expect(ProductItem.text()).toContain("Product 01 description");
-    } catch (error) {
-      return error;
-    }
+    expect(ProductItem.text()).toContain("Product 01 description");
   });
 
-  test("Should mount the component which render a '€ 10' striked product price", async () => {
-    try {
-      const ProductItem = await mountComponent();
-      const strickedPriceSpan = ProductItem.find(".product__price--strike");
+  test("Should mount the component which render a '€ 10' striked product price", () => {
+    const ProductItem = mountComponent();
+    const strickedPriceSpan = ProductItem.find(".product__price--strike");
 
-      await expect(strickedPriceSpan.exists()).toBe(true);
-      await expect(strickedPriceSpan.text()).toContain("€ 10");
-    } catch (error) {
-      return error;
-    }
+    expect(strickedPriceSpan.exists()).toBe(true);
+    expect(strickedPriceSpan.text()).toContain("€ 10");
   });
 
-  test("Should mount the component which render a '€ 10' discounted product price", async () => {
-    try {
-      const ProductItem = await mountComponent();
-      const strickedPriceSpan = ProductItem.find(".product__price--discounted");
+  test("Should mount the component which render a '€ 10' discounted product price", () => {
+    const ProductItem = mountComponent();
+    const strickedPriceSpan = ProductItem.find(".product__price--discounted");
 
-      await expect(strickedPriceSpan.exists()).toBe(true);
-      await expect(strickedPriceSpan.text()).toContain("€ 10");
-    } catch (error) {
-      return error;
-    }
+    expect(strickedPriceSpan.exists()).toBe(true);
+    expect(strickedPriceSpan.text()).toContain("€ 10");
   });
 
-  test("Should mount the component which render a button with 'Add to Cart' label", async () => {
-    try {
-      const ProductItem = await mountComponent();
-      const addToCartButton = ProductItem.find(".product__add-to-cart");
+  test("Should mount the component which render a button with 'Add to Cart' label", () => {
+    const ProductItem = mountComponent();
+    const addToCartButton = ProductItem.find(".product__add-to-cart");
 
-      await expect(addToCartButton.exists()).toBe(true);
-      await expect(addToCartButton.text()).toContain("Add to Cart");
-    } catch (error) {
-      return error;
-    }
+    expect(addToCartButton.exists()).toBe(true);
+    expect(addToCartButton.text()).toContain("Add to Cart");
   });
 
-  test("Should mount the component which contains IconWishList child component", async () => {
-    try {
-      const ProductItem = await mountComponent();
-      const IconWishList = ProductItem.findComponent({
-        name: "IconWishList"
-      });
+  test("Should mount the component which contains IconWishList child component", () => {
+    const ProductItem = mountComponent();
+    const IconWishList = ProductItem.findComponent({
+      name: "IconWishList"
+    });
 
-      await expect(IconWishList.exists()).toBe(true);
-    } catch (error) {
-      return error;
-    }
+    expect(IconWishList.exists()).toBe(true);
   });
 });

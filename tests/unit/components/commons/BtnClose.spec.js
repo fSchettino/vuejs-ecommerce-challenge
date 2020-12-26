@@ -8,24 +8,16 @@ describe("BtnClose component test suite", () => {
     };
   };
 
-  const mountComponent = async () => {
-    try {
-      const propsData = await setProps("close test");
+  const mountComponent = () => {
+    const propsData = setProps("close test");
 
-      return await shallowMount(BtnClose, { propsData });
-    } catch (error) {
-      return error;
-    }
+    return shallowMount(BtnClose, { propsData });
   };
 
-  test("Should mount the component with 'close test' prop and label", async () => {
-    try {
-      const BtnClose = await mountComponent();
+  test("Should mount the component with 'close test' prop and label", () => {
+    const BtnClose = mountComponent();
 
-      await expect(BtnClose.props().label).toBe("close test");
-      await expect(BtnClose.text()).toContain("close test");
-    } catch (error) {
-      return error;
-    }
+    expect(BtnClose.props().label).toBe("close test");
+    expect(BtnClose.text()).toContain("close test");
   });
 });

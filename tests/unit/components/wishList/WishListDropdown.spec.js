@@ -25,55 +25,39 @@ describe("WishListDropdown component test suite", () => {
     };
   };
 
-  const mountComponent = async () => {
-    try {
-      const store = await setStore(["product_01"]);
-      const propsData = await setProps(false);
+  const mountComponent = () => {
+    const store = setStore(["product_01"]);
+    const propsData = setProps(false);
 
-      return await shallowMount(WishListDropdown, {
-        localVue,
-        store,
-        propsData
-      });
-    } catch (error) {
-      return error;
-    }
+    return shallowMount(WishListDropdown, {
+      localVue,
+      store,
+      propsData
+    });
   };
 
-  test("Should mount the component which has dropdown closed", async () => {
-    try {
-      const WishListDropdown = await mountComponent();
+  test("Should mount the component which has dropdown closed", () => {
+    const WishListDropdown = mountComponent();
 
-      await expect(WishListDropdown.props().openDropdown).toBe(false);
-    } catch (error) {
-      return error;
-    }
+    expect(WishListDropdown.props().openDropdown).toBe(false);
   });
 
-  test("Should mount the component showing products quantity badge value to 1", async () => {
-    try {
-      const WishListDropdown = await mountComponent();
-      const badgeDiv = WishListDropdown.find(".bag-badge-count");
+  test("Should mount the component showing products quantity badge value to 1", () => {
+    const WishListDropdown = mountComponent();
+    const badgeDiv = WishListDropdown.find(".bag-badge-count");
 
-      await expect(badgeDiv.exists()).toBe(true);
-      await expect(badgeDiv.text()).toContain("1");
-    } catch (error) {
-      return error;
-    }
+    expect(badgeDiv.exists()).toBe(true);
+    expect(badgeDiv.text()).toContain("1");
   });
 
-  test("Should mount the component which contains WishListList and IconWishList child components", async () => {
-    try {
-      const WishListDropdown = await mountComponent();
-      const WishList = WishListDropdown.findComponent({ name: "WishList" });
-      const IconWishList = WishListDropdown.findComponent({
-        name: "IconWishList"
-      });
+  test("Should mount the component which contains WishListList and IconWishList child components", () => {
+    const WishListDropdown = mountComponent();
+    const WishList = WishListDropdown.findComponent({ name: "WishList" });
+    const IconWishList = WishListDropdown.findComponent({
+      name: "IconWishList"
+    });
 
-      await expect(WishList.exists()).toBe(true);
-      await expect(IconWishList.exists()).toBe(true);
-    } catch (error) {
-      return error;
-    }
+    expect(WishList.exists()).toBe(true);
+    expect(IconWishList.exists()).toBe(true);
   });
 });

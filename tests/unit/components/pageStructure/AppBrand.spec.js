@@ -2,21 +2,13 @@ import { shallowMount } from "@vue/test-utils";
 import AppBrand from "@/components/pageStructure/AppBrand";
 
 describe("AppBrand component test suite", () => {
-  const mountComponent = async () => {
-    try {
-      return await shallowMount(AppBrand);
-    } catch (error) {
-      return error;
-    }
+  const mountComponent = () => {
+    return shallowMount(AppBrand);
   };
 
-  test("Should mount the component which render a 'JS Challenge' band name", async () => {
-    try {
-      const AppBrand = await mountComponent();
+  test("Should mount the component which render a 'JS Challenge' band name", () => {
+    const AppBrand = mountComponent();
 
-      await expect(AppBrand.text()).toContain("JS Challenge");
-    } catch (error) {
-      return error;
-    }
+    expect(AppBrand.text()).toContain("JS Challenge");
   });
 });

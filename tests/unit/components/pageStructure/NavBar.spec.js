@@ -34,49 +34,33 @@ describe("NavBar component test suite", () => {
     });
   };
 
-  const mountComponentWithStoreData = async () => {
-    try {
-      const store = await setStore(100, "€ 100", ["product_01"]);
+  const mountComponentWithStoreData = () => {
+    const store = setStore(100, "€ 100", ["product_01"]);
 
-      return await shallowMount(NavBar, { localVue, store });
-    } catch (error) {
-      return error;
-    }
+    return shallowMount(NavBar, { localVue, store });
   };
 
-  const mountComponentWithoutStoreData = async () => {
-    try {
-      const store = await setStore(0, "", []);
+  const mountComponentWithoutStoreData = () => {
+    const store = setStore(0, "", []);
 
-      return await shallowMount(NavBar, { localVue, store });
-    } catch (error) {
-      return error;
-    }
+    return shallowMount(NavBar, { localVue, store });
   };
 
-  test("Should mount the component which contains the bag and wishlist dropdown components", async () => {
-    try {
-      const NavBar = await mountComponentWithStoreData();
-      const Bag = NavBar.findComponent({ name: "BagDropdown" });
-      const WishList = NavBar.findComponent({ name: "WishListDropdown" });
+  test("Should mount the component which contains the bag and wishlist dropdown components", () => {
+    const NavBar = mountComponentWithStoreData();
+    const Bag = NavBar.findComponent({ name: "BagDropdown" });
+    const WishList = NavBar.findComponent({ name: "WishListDropdown" });
 
-      await expect(Bag.exists()).toBe(true);
-      await expect(WishList.exists()).toBe(true);
-    } catch (error) {
-      return error;
-    }
+    expect(Bag.exists()).toBe(true);
+    expect(WishList.exists()).toBe(true);
   });
 
-  test("Should mount the component which does not contain the bag and wishlist dropdown components", async () => {
-    try {
-      const NavBar = await mountComponentWithoutStoreData();
-      const Bag = NavBar.findComponent({ name: "BagDropdown" });
-      const WishList = NavBar.findComponent({ name: "WishListDropdown" });
+  test("Should mount the component which does not contain the bag and wishlist dropdown components", () => {
+    const NavBar = mountComponentWithoutStoreData();
+    const Bag = NavBar.findComponent({ name: "BagDropdown" });
+    const WishList = NavBar.findComponent({ name: "WishListDropdown" });
 
-      await expect(Bag.exists()).toBe(false);
-      await expect(WishList.exists()).toBe(false);
-    } catch (error) {
-      return error;
-    }
+    expect(Bag.exists()).toBe(false);
+    expect(WishList.exists()).toBe(false);
   });
 });

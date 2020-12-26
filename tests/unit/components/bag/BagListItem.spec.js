@@ -8,50 +8,34 @@ describe("BagListItem component test suite", () => {
     };
   };
 
-  const mountComponent = async () => {
-    try {
-      const propsData = await setProps({
-        title: "Product 01 title",
-        cover_image_url: "cover_image_url",
-        retail_price: {
-          formatted_value: "€ 10"
-        },
-        quantity: 1
-      });
+  const mountComponent = () => {
+    const propsData = setProps({
+      title: "Product 01 title",
+      cover_image_url: "cover_image_url",
+      retail_price: {
+        formatted_value: "€ 10"
+      },
+      quantity: 1
+    });
 
-      return await shallowMount(BagListItem, { propsData });
-    } catch (error) {
-      return error;
-    }
+    return shallowMount(BagListItem, { propsData });
   };
 
-  test("Should mount the component which render a 'Product 01 title' product title", async () => {
-    try {
-      const BagListItem = await mountComponent();
+  test("Should mount the component which render a 'Product 01 title' product title", () => {
+    const BagListItem = mountComponent();
 
-      await expect(BagListItem.text()).toContain("Product 01 title");
-    } catch (error) {
-      return error;
-    }
+    expect(BagListItem.text()).toContain("Product 01 title");
   });
 
-  test("Should mount the component which render a '1 X' product quantity", async () => {
-    try {
-      const BagListItem = await mountComponent();
+  test("Should mount the component which render a '1 X' product quantity", () => {
+    const BagListItem = mountComponent();
 
-      await expect(BagListItem.text()).toContain("1 X");
-    } catch (error) {
-      return error;
-    }
+    expect(BagListItem.text()).toContain("1 X");
   });
 
-  test("Should mount the component which render a '€ 10' product price", async () => {
-    try {
-      const BagListItem = await mountComponent();
+  test("Should mount the component which render a '€ 10' product price", () => {
+    const BagListItem = mountComponent();
 
-      await expect(BagListItem.text()).toContain("1 X");
-    } catch (error) {
-      return error;
-    }
+    expect(BagListItem.text()).toContain("1 X");
   });
 });
