@@ -4,12 +4,12 @@ import ProductPagination from "@/components/product/ProductPagination";
 import Paginate from "vuejs-paginate";
 
 describe("ProductPagination component test suite", () => {
-  const venueActions = {
-    getVenueInformation: () => {}
-  };
-
   const localVue = createLocalVue();
   localVue.use(Vuex);
+
+  const venueActions = {
+    getVenueInformation: jest.fn()
+  };
 
   const setStore = () => {
     return new Vuex.Store({

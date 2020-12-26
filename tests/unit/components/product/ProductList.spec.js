@@ -1,7 +1,30 @@
-import { shallowMount } from "@vue/test-utils";
+import { createLocalVue, shallowMount } from "@vue/test-utils";
+import Vuex from "vuex";
 import ProductList from "@/components/product/ProductList";
 
 describe("ProductList component test suite", () => {
+  const localVue = createLocalVue();
+  localVue.use(Vuex);
+
+  const productsActions = {
+    fetchProducts: jest.fn()
+  };
+
+  const setStore = () => {
+    return new Vuex.Store({
+      modules: {
+        products: {
+          namespaced: true,
+          state: {
+            limit: 6,
+            offset: 0
+          },
+          actions: productsActions
+        }
+      }
+    });
+  };
+
   const setData = products => {
     const data = () => {
       return {
@@ -12,43 +35,33 @@ describe("ProductList component test suite", () => {
     return data;
   };
 
-  const mountComponent = async () => {
-    try {
-      const data = await setData([
-        { title: "Product 01 title" },
-        { title: "Product 02 title" }
-      ]);
-      return await shallowMount(ProductList, { data });
-    } catch (error) {
-      return error;
-    }
+  const mountComponent = () => {
+    const store = setStore();
+    const data = setData([
+      { title: "Product 01 title" },
+      { title: "Product 02 title" }
+    ]);
+
+    return shallowMount(ProductList, { localVue, store, data });
   };
 
-  test("Should mount the component which render a list with two ProductItem components", async () => {
-    try {
-      const ProductList = await mountComponent();
-      const liTags = ProductList.findAll("li");
-      const ProductItems = ProductList.findAllComponents({
-        name: "ProductItem"
-      });
+  test("Should mount the component which render a list with two ProductItem components", () => {
+    const ProductList = mountComponent();
+    const liTags = ProductList.findAll("li");
+    const ProductItems = ProductList.findAllComponents({
+      name: "ProductItem"
+    });
 
-      await expect(liTags.length).toBe(2);
-      await expect(ProductItems.length).toBe(2);
-    } catch (error) {
-      return error;
-    }
+    expect(liTags.length).toBe(2);
+    expect(ProductItems.length).toBe(2);
   });
 
-  test("Should mount the component which contains the ProductPagination component", async () => {
-    try {
-      const ProductList = await mountComponent();
-      const ProductPagination = ProductList.findComponent({
-        name: "ProductPagination"
-      });
+  test("Should mount the component which contains the ProductPagination component", () => {
+    const ProductList = mountComponent();
+    const ProductPagination = ProductList.findComponent({
+      name: "ProductPagination"
+    });
 
-      await expect(ProductPagination.exists()).toBe(true);
-    } catch (error) {
-      return error;
-    }
+    expect(ProductPagination.exists()).toBe(true);
   });
 });
