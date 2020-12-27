@@ -1,26 +1,33 @@
 <template>
   <section class="w-full ">
-    <div class="flex flex-col sm:flex-row items-baseline">
-      <h2 class="w-full sm:w-auto text-xl text-center sm:text-left mb-4">
-        Events in {{ venueName }} ({{ eventsCount }})
-      </h2>
-      <p class="w-full sm:w-auto text-xs text-center sm:text-left mb-4 sm:ml-3">
-        Showing items form {{ productRangeStart }} to {{ productRangeEnd }}
-      </p>
+    <error-message v-if="error" />
+    <div v-else>
+      <div class="flex flex-col sm:flex-row items-baseline">
+        <h2 class="w-full sm:w-auto text-xl text-center sm:text-left mb-4">
+          Events in {{ venueName }} ({{ eventsCount }})
+        </h2>
+        <p
+          class="w-full sm:w-auto text-xs text-center sm:text-left mb-4 sm:ml-3"
+        >
+          Showing items form {{ productRangeStart }} to {{ productRangeEnd }}
+        </p>
+      </div>
+      <product-list @product-list-loaded="updateProductRangeValues" />
     </div>
-    <product-list @product-list-loaded="updateProductRangeValues" />
   </section>
 </template>
 
 <script>
 import { mapActions, mapState } from "vuex";
-import ProductList from "../components/product/ProductList.vue";
+import ProductList from "@/components/product/ProductList.vue";
+import ErrorMessage from "@/components/commons/ErrorMessage.vue";
 
 export default {
   name: "Products",
 
   components: {
-    ProductList
+    ProductList,
+    ErrorMessage
   },
 
   data() {
@@ -33,17 +40,20 @@ export default {
   },
 
   computed: {
-    ...mapState("venue", ["venueInformation"]),
+    ...mapState("venue", ["venueInformation", "error"]),
     ...mapState("products", ["offset"])
   },
 
   async mounted() {
-    await this.getVenueInformation();
-    this.venueName = this.venueInformation.city.name;
-    this.eventsCount = this.venueInformation.events_count;
-
-    this.$store.commit("products/updateOffset", 0);
-    this.updateProductRangeValues();
+    try {
+      await this.getVenueInformation();
+      this.venueName = this.venueInformation.city.name;
+      this.eventsCount = this.venueInformation.events_count;
+      this.$store.commit("products/updateOffset", 0);
+      this.updateProductRangeValues();
+    } catch (error) {
+      this.$store.commit("venue/venueError", error);
+    }
   },
 
   methods: {
