@@ -8,7 +8,7 @@ Information retrieved through such endpont has also been used to improve UX prov
 <br><br>
 Developer: Fabio Schettino - fabio.schettino.01@gmail.com
 
-Challenge development: _started 21-12-2020 - delivered 25-12-2020_
+Challenge development: _started 21-12-2020 - delivered 26-12-2020_
 
 ---
 <br>
@@ -23,6 +23,7 @@ Challenge development: _started 21-12-2020 - delivered 25-12-2020_
 * ESlint - Linter
 * NPM - Package manager
 * Tailwind CSS, Sass & Postcss - Utility-first CSS framework
+
 ## Implemented features
 * Add/Remove products to/from Bag
 * Add/Remove products to/from Wishlist
