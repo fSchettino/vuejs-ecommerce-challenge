@@ -15,7 +15,7 @@ Challenge development: _started 21-12-2020 - delivered 26-12-2020_
 
 ## Application architecture
 
-Due to project requirements, which aim was build a simple e-commerce application, the architectural pattern choosen for development has been **"file type first"** where modularization happen at file type level.
+Due to project requirements, which aim was build a simple e-commerce application, the architectural pattern choosen for development has been **"file type first"** where modularization happens at file type level.
 Components, store, as well as tests, which reflect the same approach as components, have been modularized independently, each file type has its own modules structure.
 
 _File type first architecture example:_
@@ -28,7 +28,7 @@ Store (File type)
   |_module X
 ```
 
-For a large scale application with hundreds of components and several developers involved in the porject, probably, the choice would have been a **"feature first"** architectural pattern where modularization happen at a highest abstraction level and each module is bootstrapped through a container component (a.k.a. wrapper).
+For a large scale application with hundreds of components and several developers involved in the porject, probably, the choice would have been a **"feature first"** architectural pattern where modularization happens at a highest abstraction level and each module is bootstrapped through a container component (a.k.a. wrapper).
 
 _Feature first architecture example:_
 ```
