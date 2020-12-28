@@ -28,7 +28,7 @@ Store (File type)
   |_module X
 ```
 
-For a large scale application with hundreds of components and several developers involved in the porject, probably, the choice would have been a **"feature first"** architectural pattern where modularization happen at a highest abstraction level.
+For a large scale application with hundreds of components and several developers involved in the porject, probably, the choice would have been a **"feature first"** architectural pattern where modularization happen at a highest abstraction level and each module is bootstrapped through a container component (a.k.a. wrapper).
 
 _Feature first architecture example:_
 ```
