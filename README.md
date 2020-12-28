@@ -13,6 +13,37 @@ Challenge development: _started 21-12-2020 - delivered 26-12-2020_
 ---
 <br>
 
+## Application architecture
+
+Due to project requirements, which aim was build a simple e-commerce application, the architectural pattern choosen for development has been **"file type first"** where modularization happen at file type level.
+Components, store, as well as tests, which reflect the same approach as components, have been modularized independently, each file type has its own modules structure.
+
+_File type first architecture example:_
+```
+Store (File type)
+|_modules
+  |_module A
+  |_module B
+  |_ ...
+  |_module X
+```
+
+For a large scale application with hundreds of components and several developers involved in the porject, probably, the choice would have been a **"feature first"** architectural pattern where modularization happen at a highest abstraction level.
+
+_Feature first architecture example:_
+```
+Modules
+|_Product (Feature)
+  |_components
+  |_router
+  |_store
+  |_ ...
+  |_views
+```
+
+---
+<br>
+
 ## Development stacK
 * Vue JS - Framework
 * Vue-CLI 4 - System for rapid Vue.js development
