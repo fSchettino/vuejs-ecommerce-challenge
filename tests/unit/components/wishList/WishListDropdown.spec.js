@@ -50,7 +50,7 @@ describe("WishListDropdown component test suite", () => {
     expect(badgeDiv.text()).toContain("1");
   });
 
-  test("Should mount the component which contains WishListList and IconWishList child components", () => {
+  test("Should mount the component which contains WishList and IconWishList child components", () => {
     const WishListDropdown = mountComponent();
     const WishList = WishListDropdown.findComponent({ name: "WishList" });
     const IconWishList = WishListDropdown.findComponent({

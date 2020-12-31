@@ -44,7 +44,7 @@ Modules
 ---
 <br>
 
-## Development stacK
+## Development stack
 * Vue JS - Framework
 * Vue-CLI 4 - System for rapid Vue.js development
 * Webpack - Module bundler
